@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">学生の点数削除</h2>
+
+    <!-- 学生選択 -->
+    <form method="get" class="form-inline mb-4">
+        <label for="student" class="mr-2">学生を選択:</label>
+        <select name="student" id="student" class="form-control mr-2">
+            <option value="">選択してください</option>
+            {% for student in students %}
+                <option value="{{ student.id }}" {% if student.id|stringformat:"s" == selected_student_id %}selected{% endif %}>{{ student.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">選択</button>
+    </form>
+
+    {% if selected_student %}
+        <h4>{{ selected_student.name }} さんの点数</h4>
+        {% if scores %}
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>科目</th>
+                    <th>テスト</th>
+                    <th>点数</th>
+                    <th>削除</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score in scores %}
+                <tr>
+                    <td>{{ score.subject.name }}</td>
+                    <td>{{ score.test.year }}年 {{ score.test.term }} {{ score.test.type }}</td>
+                    <td>{{ score.score|floatformat:'0'  }}</td>
+                    <td>
+                        <form method="post" action="{% url 'scoreapp:student_score_delete' score.id %}"  onsubmit="return confirm('本当に削除しますか？');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">削除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>点数は登録されていません。</p>
+        {% endif %}
+    {% endif %}
+        <!-- トップページに戻るリンク -->
+<a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+</div>
+</div>
+
+{% endblock %}

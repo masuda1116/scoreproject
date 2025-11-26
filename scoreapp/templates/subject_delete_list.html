@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}教科削除{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <!-- 削除成功メッセージ（緑色） -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success text-center my-2">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h1 class="h3 mb-4 text-gray-800">教科削除</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>教科名</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subject in subjects %}
+                    <tr>
+                        <td>{{ subject.name }}</td>
+                        <td>
+                            <form method="post" action="{% url 'scoreapp:subject_delete' subject.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('本当に削除しますか？');">
+                                    削除
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

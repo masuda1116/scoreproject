@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{%  block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">教科を追加</h2>
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{form.as_p}}
+                <button type="submit" class="btn btn-primary">追加</button>
+            </form>
+        </div>
+    </div>
+    <!-- トップページに戻るリンク -->
+    <a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+</div>
+{% endblock %}

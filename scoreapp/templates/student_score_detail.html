@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}学生個別{% endblock %}
+
+{% block content %}
+<h2>{{ student.name }} の点数 ({{ year }}年度 {{ term }}学期)</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>教科</th>
+        <th>点数</th>
+    </tr>
+    {% for score in scores %}
+    <tr>
+        <td>{{ score.subject.name }}</td>
+        <td>{{ score.score|floatformat:'0' }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">点数は登録されていません</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'scoreapp:student_score_list' year=year term=term test_type=test_type %}" class="btn btn-secondary">戻る</a>
+
+{% endblock %}

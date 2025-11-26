@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}点数入力{% endblock %}
+
+    {% block content %}
+    <!--入力フォーム-->
+    <div class="container-fluid">
+        <h1>点数入力</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn btn-primary">保存</button>
+        </form>
+    </div>
+    <!--トップに戻る-->
+    <a href="{% url 'scoreapp:index' %}" class="text-primary">トップページに戻る</a>
+    {% endblock %}

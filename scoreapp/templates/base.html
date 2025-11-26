@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- SB Admin2 CSS -->
+    <link href="{% static 'vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'css/sb-admin-2.min.css' %}" rel="stylesheet">
+</head>
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+         <ul class="navber-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSideber" style="list-style: none; padding-left: 0;">
+            <!--sidber - Brand-->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'scoreapp:index' %}">
+                <div class="sidebar-brand-text mx-3">ScoreApp</div>
+            </a>
+            <!--Divider-->
+            <hr class="sidebar-divider my-0">
+            <!--Nav Item - Top Page-->
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">メニュー</div>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'scoreapp:index' %}">
+                    <i class="fas fa-home"></i>
+                    <span>トップページ</span>
+                </a>
+            </li>
+
+            <!--Nav Item - テスト一覧-->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'scoreapp:search_test' %}">
+                    <i class="fas fa-book"></i>
+                    <span>テスト一覧</span>
+                </a>
+            </li>
+
+
+            <!--追加・登録系を区切る-->
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">追加・登録</div>
+
+            <!--Nav Item - テスト追加-->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'scoreapp:test_create' %}">
+                    <i class="fas fa-book-open"></i>
+                    <span>テスト追加</span>
+                </a>
+            </li>
+            <!--Nav Item - 教科追加-->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'scoreapp:subject_create' %}">
+                    <i class="fas fa-file"></i>
+                    <span>教科追加</span>
+                </a>
+            </li>
+            
+            <!--Nav Item - 生徒登録-->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'scoreapp:student_create' %}">
+                    <i class="fas fa-user"></i>
+                    <span>生徒登録</span>
+                </a>
+            </li>
+
+            <!--Nav Item - 点数入力-->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'scoreapp:score_create' %}">
+                    <i class="fas fa-pen"></i>
+                    <span>点数入力</span>
+                </a>
+            </li>
+
+            <!--削除セクション-->
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">削除</div>
+
+            <!--テスト削除用-->
+            <li class="nav-item">
+            <a class="nav-link" href="{% url 'scoreapp:test_delete_list' %}">
+                <i class="fas fa-trash"></i>
+                <span>テスト削除</span>
+            </a>
+            </li>
+            <!-- 教科削除 -->
+            <li class="nav-item">
+            <a class="nav-link" href="{% url 'scoreapp:subject_delete_list' %}">
+                <i class="fas fa-book"></i>
+                <span>教科削除</span>
+            </a>
+            </li>
+
+            <!--学生削除用-->
+            <li class="nav-item">
+            <a class="nav-link" href="{% url 'scoreapp:student_delete_list' %}">
+                <i class="fas fa-user-times"></i> 
+                <span>学生削除</span>
+            </a>
+            </li>
+
+            <!-- Nav Item - 学生点数削除 -->
+            <li class="nav-item">
+            <a class="nav-link" href="{% url 'scoreapp:student_score_delete_list' %}">
+                <i class="fas fa-trash-alt"></i>
+                    <span>学生点数削除</span>
+            </a>
+            </li>
+
+        </ul>
+
+
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+               <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <!--sidber toggle(topber)-->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3 mt-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                <!--Topber Search-->
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0"></form>
+
+                <!--右側-->
+                <ul class="navbar-nav ml-auto">
+                    <!--お問い合わせ-->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'scoreapp:contact' %}">
+                            <i class="fas fa-envelope"></i>
+                        <span class="ml-1">お問い合わせ</span>
+                        </a>
+                    </li>
+                </ul>
+                </nav>
+
+        <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    {% block content %}{% endblock %}
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-easing/jquery.easing.min.js' %}"></script>
+    <script src="{% static 'js/sb-admin-2.min.js' %}"></script>
+
+</body>
+</html>

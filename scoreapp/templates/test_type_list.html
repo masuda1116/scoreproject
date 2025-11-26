@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ year }}年度 {{ term }}テスト一覧{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2>{{ year }}年度 {{ term }}テスト一覧</h2>
+    <ul>
+        {% for test_type in test_types %}
+            <li>
+                <a href="{% url 'scoreapp:student_score_list' year=year term=term test_type=test_type %}">
+                    {{ test_type }}
+                </a>
+            </li>
+        {% endfor %}
+
+</div>
+  <!-- 青文字リンク -->
+ <a href="{% url 'scoreapp:search_test' %}" class="btn btn-secondary">戻る</a>
+{% endblock %}

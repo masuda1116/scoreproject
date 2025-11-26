@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}テスト一覧{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    {% if not year %}
+    <h1 class="h3 mb-0 text-gray-800">年度でテストを検索</h1>
+
+    <!-- 直接フォームを書く -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">年度を選択</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" action="{% url 'scoreapp:search_test' %}">
+                <div class="form-group">
+                    <label for="year">年度</label>
+                        <select name="year" id="year" class="form-control">
+                            {% for y in year_list %}
+                                <option value="{{ y }}" {% if y|stringformat:"s" == year|stringformat:"s" %}selected{% endif %}>
+                                    {{ y }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                </div>
+                <button type="submit" class="btn btn-primary">検索</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if year %}
+        <h2>{{ year }}年度の学期一覧</h2>
+        <ul>
+            {% for term in tests %}
+                <li><a href="{% url 'scoreapp:test_type_list' year=year term=term %}">{{ term }}</a></li>
+            {% empty %}
+                <li>学期は登録されていません</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+</div>
+
+<!-- トップページに戻るリンク -->
+<a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+
+{% endblock content %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}トップページ{% endblock %}
+
+{% block content %}
+<!-- Begin Page Content -->
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">トップページ</h1>
+    </div>
+
+
+      <!-- 年度でテストを検索するフォーム -->
+    <div class="card shadow mb-4 mt-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">年度でテストを検索</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" action="{% url 'scoreapp:search_test' %}">
+                <div class="form-group">
+                    <label for="year">年度を選択</label>
+                        <select name="year" id="year" class="form-control">
+                            {% for y in year_list %}
+                                <option value="{{ y }}" {% if selected_year|stringformat:"s" == y|stringformat:"s" %}selected{% endif %}>
+                                    {{ y }}年
+                                </option>
+                            {% endfor %}
+                        </select>
+                </div>
+                <button type="submit" class="btn btn-primary">検索</button>
+            </form>
+        </div>
+    </div>
+
+    <!--年度・学期・テスト追加カード-->
+<div class="row align-items-stretch">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                        年度・学期・テスト追加
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">テストを登録</div>
+                    <a href="{% url 'scoreapp:test_create' %}" class="btn btn-success mt-3">追加画面へ</a>
+                </div>
+            </div>
+        </div>
+
+        <!--教科追加カード-->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                        教科追加
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">教科名を登録</div>
+                    <a href="{% url 'scoreapp:subject_create' %}" class="btn btn-success mt-3">追加画面へ</a>
+                </div>
+            </div>
+        </div>
+
+        <!--生徒名を追加-->
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                        生徒登録
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">生徒を登録</div>
+                    <a href="{% url 'scoreapp:student_create' %}" class="btn btn-success mt-3">登録画面へ</a>
+                </div>
+            </div>
+        </div>
+ 
+
+
+        <!-- 点数入力カード -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                        点数入力</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">点数を入力</div>
+                    <a href="{% url 'scoreapp:score_create' %}" class="btn btn-success mt-3">入力画面へ</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- /.container-fluid -->
+{% endblock %}

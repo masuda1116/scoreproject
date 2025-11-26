@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}お問い合わせ{% endblock %}
+
+{% block content %}
+<div class="container-fluid d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="row w-100">
+        <div class="col-md-6 mx-auto">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 text-center">
+                    <h6 class="m-0 font-weight-bold text-primary">お問い合わせフォーム</h6>
+                </div>
+
+                <!--送信成功メッセージ（赤文字）-->
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="text-danger text-center my-2">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="card-body">
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            <div class="form-group mb-3">
+                                {{ field.label_tag }}
+                                {{field}}
+                                <p class="help-block text-danger"></p>
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn btn-primary btn-block">送信</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+{% endblock %}

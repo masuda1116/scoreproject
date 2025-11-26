@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}テスト削除{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+        <!-- 削除成功メッセージ（緑色） -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success text-center my-2">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- ページタイトル -->
+    <h1 class="h3 mb-4 text-gray-800">テスト削除</h1>
+
+    <!-- 年度・学期・種類選択フォーム -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">検索条件</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="form-inline">
+                <!-- 年度 -->
+                <div class="form-group mr-3">
+                    <label for="year" class="mr-2">年度</label>
+                    <select name="year" id="year" class="form-control">
+                        <option value="">選択してください</option>
+                        {% for y in year_list %}
+                            <option value="{{ y }}" {% if y|stringformat:"s" == selected_year|stringformat:"s" %}selected{% endif %}>
+                                {{ y }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 学期 -->
+                <div class="form-group mr-3">
+                    <label for="term" class="mr-2">学期</label>
+                    <select name="term" id="term" class="form-control">
+                        <option value="">選択してください</option>
+                        {% if term_list %}
+                            {% for t in term_list %}
+                                <option value="{{ t }}" {% if t == selected_term %}selected{% endif %}>{{ t }}</option>
+                            {% endfor %}
+                        {% endif %}
+                    </select>
+                </div>
+
+                <!-- 種類 -->
+                <div class="form-group mr-3">
+                    <label for="type" class="mr-2">種類</label>
+                    <select name="type" id="type" class="form-control">
+                        <option value="">選択してください</option>
+                            {% if type_list %}
+                                {% for ty in type_list %}
+                                    <option value="{{ ty }}" {% if ty == selected_type %}selected{% endif %}>{{ ty }}</option>
+                                {% endfor %}
+                            {% endif %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">検索</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- テーブル表示 -->
+    {% if tests %}
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-danger">テスト一覧（科目ごとに個別表示）</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>年度</th>
+                            <th>学期</th>
+                            <th>種類</th>
+                            <th>科目</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for test in tests %}
+                            {% for score in test.score_set.all %}
+                            <tr>
+                                <td>{{ test.year }}</td>
+                                <td>{{ test.term }}</td>
+                                <td>{{ test.type }}</td>
+                                <td>{{ score.subject.name }}</td>
+                                <td>
+                                    <form method="post" action="{% url 'scoreapp:test_delete' test.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('削除しますか？');">
+                                            削除
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>該当するテストはありません。</p>
+    {% endif %}
+
+        <!-- トップページに戻るリンク -->
+<a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+</div>
+
+{% endblock %}

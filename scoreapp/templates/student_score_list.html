@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}学生別点数{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <h2>学生名
+    </h2>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>学生名</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>
+                    <a href="{% url 'scoreapp:student_score_detail' pk=student.id year=year term=term test_type=test_type %}">
+                        {{ student.name }}
+                    </a>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <!-- トップページに戻るリンク -->
+<a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+</div>
+{% endblock %}

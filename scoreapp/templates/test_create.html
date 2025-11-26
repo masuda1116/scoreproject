@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">年度・学期・タイプを追加</h2>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- 年度 -->
+                <div class="form-group">
+                    <label for="{{ form.year.id_for_label }}">年度</label>
+                    {{ form.year }}
+                    {% if form.year.errors %}
+                        <div class="text-danger">
+                            {% for error in form.year.errors %}
+                            {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <!-- 学期 -->
+                <div class="form-group">
+                    <label for="{{ form.term.id_for_label }}">学期</label>
+                    {{ form.term }}
+                    {% if form.term.errors %}
+                        <div class="text-danger">
+                            {% for error in form.term.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- タイプ -->
+                <div class="form-group">
+                    <label for="{{ form.type.id_for_label }}">タイプ</label>
+                    {{ form.type}}
+                    {% if form.type.errors %}
+                        <div class="text-danger">
+                            {% for error in form.type.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">追加</button>
+            </form>
+        </div>
+    </div>
+    <!-- トップページに戻るリンク -->
+<a href="{% url 'scoreapp:index' %}" class="text-primary mb-3 d-inline-block">トップページに戻る</a>
+</div>
+{% endblock %}
